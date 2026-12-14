@@ -17,7 +17,8 @@ export interface Project {
     en: string[];
   };
   techStack: string[];
-  image?: string; // Đặt ảnh vào public/projects/... hoặc public/competitions/...
+  image?: string;
+  images?: string[];
   githubUrl?: string;
   demoUrl?: string;
 }
@@ -150,7 +151,15 @@ export const portfolioData = {
         "Gemini AI",
         "Tailwind CSS 4",
       ],
-      image: "/projects/ellearn-ielts.png",
+      image: "/projects/ellearn-ielts/banner-wide.webp",
+      images: [
+        "/projects/ellearn-ielts/banner-wide.webp",
+        "/projects/ellearn-ielts/ai-features.webp",
+        "/projects/ellearn-ielts/og-overview.png",
+        "/projects/ellearn-ielts/card-2x3.webp",
+        "/projects/ellearn-ielts/card-vertical.webp",
+        "/projects/ellearn-ielts/logo-emblem.webp",
+      ],
       demoUrl: "https://ellearn-ielts.vercel.app/",
     },
     {
@@ -191,6 +200,11 @@ export const portfolioData = {
         "Vercel",
       ],
       image: "/projects/cutlab-studio.png",
+      images: [
+        "/projects/cutlab-studio.png",
+        "/projects/cutlab-studio/cover.svg",
+        "/projects/cutlab-studio/logo.svg",
+      ],
       demoUrl: "https://cutlab-studio.vercel.app",
     },
     {
@@ -223,6 +237,12 @@ export const portfolioData = {
       },
       techStack: ["Arduino IDE", "Embedded", "Hardware"],
       image: "/competitions/vedc-2026/_MG_7465.jpg",
+      images: [
+        "/competitions/vedc-2026/_MG_7465.jpg",
+        "/competitions/vedc-2026/team-certificate.jpg",
+        "/competitions/vedc-2026/stage-award.jpg",
+        "/competitions/vedc-2026/group.jpg",
+      ],
     },
   ] as Project[],
 
