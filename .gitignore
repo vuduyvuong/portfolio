@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw local competition photos (selected images are in public/competitions/)
+/cuocthi/
