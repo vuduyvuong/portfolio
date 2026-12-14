@@ -1,11 +1,13 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { PrintCvButton } from "@/components/PrintCvButton";
 import { Avatar } from "@/components/Avatar";
 import { useLanguage } from "@/components/LanguageProvider";
+import { GithubIcon } from "@/components/SocialIcons";
 
 function SectionTitle({ title }: { title: string }) {
   return (
@@ -22,6 +24,20 @@ export default function CvPage() {
   const { locale, setLocale, t } = useLanguage();
   const { personal, skills, projects, education, activities, competitions } = portfolioData;
   const isVi = locale === "vi";
+  const [liveOrigin, setLiveOrigin] = useState(personal.portfolioUrl);
+
+  useEffect(() => {
+    if (!personal.portfolioUrl && typeof window !== "undefined") {
+      if (!window.location.hostname.includes("localhost")) {
+        setLiveOrigin(window.location.origin);
+      }
+    }
+  }, [personal.portfolioUrl]);
+
+  const portfolioHref = liveOrigin || "/";
+  const portfolioLabel = liveOrigin
+    ? liveOrigin.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : "github.com/vuduyvuong";
 
   return (
     <div className="min-h-screen bg-zinc-100 py-8 px-4 print:bg-white print:p-0 dark:bg-zinc-950">
@@ -102,23 +118,45 @@ export default function CvPage() {
               </div>
             </div>
 
-            <div className="grid gap-1.5 text-xs text-zinc-600 sm:text-right">
-              <span className="inline-flex items-center gap-1.5 sm:justify-end">
+            <div className="grid gap-1 text-xs text-zinc-600 sm:text-right">
+              <a
+                href={`tel:${personal.phone}`}
+                className="inline-flex items-center gap-1.5 hover:text-slate-950 sm:justify-end"
+              >
                 <Phone className="h-3.5 w-3.5 text-slate-500" />
                 {personal.phone}
-              </span>
-              <span className="inline-flex items-center gap-1.5 sm:justify-end">
+              </a>
+              <a
+                href={`mailto:${personal.email}`}
+                className="inline-flex items-center gap-1.5 hover:text-slate-950 sm:justify-end"
+              >
                 <Mail className="h-3.5 w-3.5 text-slate-500" />
                 {personal.email}
-              </span>
+              </a>
               <span className="inline-flex items-center gap-1.5 sm:justify-end">
                 <MapPin className="h-3.5 w-3.5 text-slate-500" />
                 {t(personal.location)}
               </span>
-              <span className="inline-flex items-center gap-1.5 sm:justify-end">
-                <Globe className="h-3.5 w-3.5 text-slate-500" />
+              {liveOrigin && (
+                <a
+                  href={portfolioHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-slate-900 underline decoration-zinc-300 underline-offset-2 hover:decoration-slate-900 sm:justify-end"
+                >
+                  <Globe className="h-3.5 w-3.5 text-slate-500" />
+                  Portfolio: {portfolioLabel}
+                </a>
+              )}
+              <a
+                href={personal.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-slate-950 sm:justify-end"
+              >
+                <GithubIcon className="h-3.5 w-3.5 text-slate-500" />
                 {personal.github.replace("https://", "")}
-              </span>
+              </a>
             </div>
           </header>
 
@@ -133,7 +171,7 @@ export default function CvPage() {
           {/* Skills */}
           <section className="mt-5">
             <SectionTitle title={isVi ? "Kỹ năng kỹ thuật" : "Technical Skills"} />
-            <div className="mt-2.5 grid gap-2 text-xs">
+            <div className="mt-2.5 grid gap-1.5 text-xs">
               {skills.map((group, idx) => (
                 <div key={idx} className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
                   <span className="min-w-[165px] font-semibold text-slate-900">
@@ -149,7 +187,7 @@ export default function CvPage() {
           {projects.length > 0 && (
             <section className="mt-5">
               <SectionTitle title={isVi ? "Dự án tiêu biểu" : "Projects"} />
-              <div className="mt-3 space-y-4">
+              <div className="mt-3 space-y-3.5">
                 {projects.map((project) => (
                   <div key={project.id}>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -168,14 +206,19 @@ export default function CvPage() {
                       {project.demoUrl && (
                         <>
                           {" · "}
-                          <span className="font-mono text-[11px] text-slate-700">
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-mono text-[11px] font-medium text-slate-900 underline decoration-zinc-300 underline-offset-2"
+                          >
                             {project.demoUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                          </span>
+                          </a>
                         </>
                       )}
                     </p>
                     {project.highlights && project.highlights[locale].length > 0 ? (
-                      <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-zinc-600">
+                      <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs leading-relaxed text-zinc-600">
                         {project.highlights[locale].map((h, i) => (
                           <li key={i}>{h}</li>
                         ))}
@@ -226,7 +269,7 @@ export default function CvPage() {
           {/* Club Activities & Competitions */}
           <section className="mt-5">
             <SectionTitle title={isVi ? "Hoạt động & Cuộc thi" : "Activities & Competitions"} />
-            <div className="mt-3 space-y-3">
+            <div className="mt-3 space-y-2.5">
               {competitions.map((comp) => (
                 <div key={comp.id}>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">

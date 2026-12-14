@@ -87,6 +87,7 @@ export const portfolioData = {
     email: "vuduyvuong.dev@gmail.com",
     phone: "0337702409",
     github: "https://github.com/vuduyvuong",
+    portfolioUrl: "", // Tự lấy domain đang mở khi deploy trên Vercel (hoặc điền link cố định tại đây)
     linkedin: "",
   },
 
