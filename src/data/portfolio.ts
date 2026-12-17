@@ -328,8 +328,8 @@ export const portfolioData = {
         en: "Da Nang, Vietnam",
       },
       summary: {
-        vi: "GPA: 2.68 / 4.0 · Danh hiệu Sinh viên Giỏi năm 2026",
-        en: "GPA: 2.68 / 4.0 · Good Student Award 2026",
+        vi: "Học lực: Khá · Danh hiệu Sinh viên Giỏi năm 2026",
+        en: "Academic Standing: Good · Good Student Award 2026",
       },
       bullets: {
         vi: [

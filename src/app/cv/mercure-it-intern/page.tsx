@@ -8,8 +8,8 @@ import { PrintCvButton } from "@/components/PrintCvButton";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export default function MercureItInternCvPage() {
-  const { locale, setLocale } = useLanguage();
-  const { personal } = portfolioData;
+  const { locale, setLocale, t } = useLanguage();
+  const { personal, projects, competitions, education, activities } = portfolioData;
   const isVi = locale === "vi";
   const [liveOrigin, setLiveOrigin] = useState(personal.portfolioUrl);
 
@@ -25,6 +25,9 @@ export default function MercureItInternCvPage() {
   const portfolioLabel = liveOrigin
     ? liveOrigin.replace(/^https?:\/\//, "").replace(/\/$/, "")
     : "github.com/vuduyvuong";
+
+  // Tránh lặp BabyCry vì đã hiển thị đầy đủ trong danh sách competitions đồng bộ với Portfolio
+  const standaloneProjects = projects.filter((p) => p.id !== "babycry-vedc-2026");
 
   return (
     <div className="min-h-screen bg-zinc-100 py-8 px-4 print:bg-white print:p-0 dark:bg-zinc-950">
@@ -80,7 +83,7 @@ export default function MercureItInternCvPage() {
         </div>
       </div>
 
-      {/* Classic Minimalist Editorial A4 Sheet (matching reference design) */}
+      {/* Classic Minimalist Editorial A4 Sheet */}
       <main className="mx-auto max-w-[820px] bg-white px-10 py-10 text-zinc-900 shadow-sm sm:px-14 sm:py-11 print:max-w-none print:px-5 print:py-3 print:shadow-none">
         {/* Header */}
         <header>
@@ -107,12 +110,12 @@ export default function MercureItInternCvPage() {
           </h2>
           <p className="mt-1.5 text-[12px] leading-[1.6] text-zinc-600">
             {isVi
-              ? "Sinh viên Khoa Công nghệ Thông tin – Trường Đại học Đông Á (2023–2027), đạt danh hiệu Sinh viên Giỏi năm 2026 với nền tảng thực hành về cả phần cứng/thiết bị nhúng lẫn phần mềm hệ thống. Định hướng phát triển chuyên sâu trong lĩnh vực IT Support (vận hành, hỗ trợ hệ thống) và An toàn thông tin; mong muốn có cơ hội được thực tập toàn thời gian (từ 03 tháng trở lên), làm việc và gắn bó phát triển lâu dài tại Mercure Danang French Village Bana Hills."
-              : "Information Technology student at Dong A University (2023–2027), 2026 Good Student Award recipient with hands-on experience across hardware/embedded devices and software systems. Focused on building a long-term career in IT Support (system operations & user support) and Information Security, eager for the opportunity to join Mercure Danang French Village Bana Hills for a 3+ month full-time internship and grow with the team."}
+              ? "Sinh viên Khoa Công nghệ Thông tin – Trường Đại học Đông Á (2023–2027), học lực Khá và đạt danh hiệu Sinh viên Giỏi năm 2026 với nền tảng thực hành về cả phần cứng/thiết bị nhúng lẫn phần mềm hệ thống. Định hướng phát triển chuyên sâu trong lĩnh vực IT Support (vận hành, hỗ trợ hệ thống) và An toàn thông tin; mong muốn có cơ hội được thực tập toàn thời gian (từ 03 tháng trở lên), làm việc và gắn bó phát triển lâu dài tại Mercure Danang French Village Bana Hills."
+              : "Information Technology student at Dong A University (2023–2027), Good academic standing and 2026 Good Student Award recipient with hands-on experience across hardware/embedded devices and software systems. Focused on building a long-term career in IT Support (system operations & user support) and Information Security, eager for the opportunity to join Mercure Danang French Village Bana Hills for a 3+ month full-time internship and grow with the team."}
           </p>
         </section>
 
-        {/* LIÊN HỆ (2 columns with clickable Portfolio & GitHub links for PDF) */}
+        {/* LIÊN HỆ */}
         <section className="mt-5">
           <h2
             className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-zinc-950"
@@ -162,7 +165,7 @@ export default function MercureItInternCvPage() {
           </div>
         </section>
 
-        {/* DỰ ÁN & CUỘC THI TIÊU BIỂU */}
+        {/* DỰ ÁN & CUỘC THI TIÊU BIỂU — ĐỒNG BỘ TRỰC TIẾP VỚI PORTFOLIO */}
         <section className="mt-5">
           <h2
             className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-zinc-950"
@@ -172,106 +175,67 @@ export default function MercureItInternCvPage() {
           </h2>
 
           <div className="mt-2.5 space-y-3.5">
-            {/* Item 1: Ellearn IELTS */}
-            <div>
-              <h3 className="text-[12.5px] font-bold text-zinc-900">
-                Full-stack Developer (Solo Project) — Ellearn IELTS | 2026
-              </h3>
-              <p className="mt-0.5 text-[11.5px] text-zinc-700">
-                {isVi ? "Sản phẩm Production · " : "Live Production Platform · "}
-                <a
-                  href="https://ellearn-ielts.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-2"
-                >
-                  ellearn-ielts.vercel.app
-                </a>
-              </p>
-              <ul className="mt-1 list-[circle] space-y-0.5 pl-6 text-[12px] leading-[1.5] text-zinc-600">
-                <li>
-                  {isVi
-                    ? "Tự thiết kế và vận hành trọn vẹn Frontend (27 routes — Next.js 16, React 19, TypeScript, Tailwind CSS 4, NextAuth.js, PWA) và Backend REST API (17 modules — NestJS 11, Prisma ORM, Passport JWT, Redis)."
-                    : "End-to-end architecture across 27 Frontend routes (Next.js 16, React 19, TypeScript, Tailwind CSS 4, NextAuth.js, PWA) and 17 Backend REST API modules (NestJS 11, Prisma ORM, Passport JWT, Redis)."}
-                </li>
-                <li>
-                  {isVi
-                    ? "Thiết kế PostgreSQL (Neon, pg_trgm GIN index), tích hợp Google Gemini AI (RAG Tutor, Vision OCR dịch ảnh qua camera), Resend, VietQR EMVCo và triển khai Production trên Vercel & Render."
-                    : "Engineered PostgreSQL (Neon, pg_trgm GIN index), integrated Google Gemini AI (RAG Tutor, camera Vision OCR), Resend, VietQR EMVCo, deployed on Vercel & Render."}
-                </li>
-              </ul>
-            </div>
+            {/* Projects synced from portfolioData */}
+            {standaloneProjects.map((project) => (
+              <div key={project.id}>
+                <h3 className="text-[12.5px] font-bold text-zinc-900">
+                  {t(project.title)}
+                  {project.period ? ` | ${project.period}` : ""}
+                </h3>
+                <p className="mt-0.5 text-[11.5px] text-zinc-700">
+                  {t(project.role)}
+                  {project.demoUrl && (
+                    <>
+                      {" · "}
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-2"
+                      >
+                        {project.demoUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                      </a>
+                    </>
+                  )}
+                </p>
+                {project.highlights && project.highlights[locale].length > 0 ? (
+                  <ul className="mt-1 list-[circle] space-y-0.5 pl-6 text-[12px] leading-[1.5] text-zinc-600">
+                    {project.highlights[locale].slice(0, 2).map((line, i) => (
+                      <li key={i}>{line}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul className="mt-1 list-[circle] space-y-0.5 pl-6 text-[12px] leading-[1.5] text-zinc-600">
+                    <li>{t(project.description)}</li>
+                  </ul>
+                )}
+              </div>
+            ))}
 
-            {/* Item 2: CutLab Studio */}
-            <div>
-              <h3 className="text-[12.5px] font-bold text-zinc-900">
-                Frontend &amp; Computer Vision Developer — CutLab Studio | 2026
-              </h3>
-              <p className="mt-0.5 text-[11.5px] text-zinc-700">
-                {isVi ? "Ứng dụng Photobooth AI 100% Client-side · " : "100% Client-side AI Photobooth · "}
-                <a
-                  href="https://cutlab-studio.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-2"
-                >
-                  cutlab-studio.vercel.app
-                </a>
-              </p>
-              <ul className="mt-1 list-[circle] space-y-0.5 pl-6 text-[12px] leading-[1.5] text-zinc-600">
-                <li>
-                  {isVi
-                    ? "Nhận diện 21 điểm khớp bàn tay thời gian thực bằng MediaPipe Hands (WASM/WebGL) trên WebRTC, phân loại cử chỉ hình học kèm bộ lọc chống nhiễu và xử lý ghép ảnh HD cấp độ pixel bằng Canvas 2D."
-                    : "Real-time 21-point hand landmark detection via MediaPipe Hands (WASM/WebGL) over WebRTC, geometric gesture state machine, and pixel-level HD Canvas 2D compositing."}
-                </li>
-              </ul>
-            </div>
-
-            {/* Item 3: VEDC 2026 */}
-            <div>
-              <h3 className="text-[12.5px] font-bold text-zinc-900">
-                {isVi
-                  ? "Phụ trách Phần cứng & Lập trình nhúng — Dự án BabyCry | 10/2026"
-                  : "Hardware & Embedded Lead — BabyCry Project | 10/2026"}
-              </h3>
-              <p className="mt-0.5 text-[11.5px] text-zinc-700">
-                {isVi
-                  ? "Cuộc thi Thiết kế Điện tử Việt Nam (VEDC 2026) — CrySense Team (Top 9 Miền Trung · Top 36 Toàn quốc)"
-                  : "Vietnam Electronics Design Competition (VEDC 2026) — CrySense Team (Top 9 Central · Top 36 Nationwide)"}
-              </p>
-              <ul className="mt-1 list-[circle] space-y-0.5 pl-6 text-[12px] leading-[1.5] text-zinc-600">
-                <li>
-                  {isVi
-                    ? "Trực tiếp thiết lập phần cứng, kiểm tra tính ổn định thiết bị, lập trình nhúng (Arduino IDE) và vận hành demo tại Vòng Bán kết Miền Trung do REV & Trường ĐH Việt – Hàn (VKU) tổ chức."
-                    : "Handled hardware assembly, device diagnostics, embedded firmware (Arduino IDE), and live demo at the Central Region Semifinals organized by REV & VKU."}
-                </li>
-              </ul>
-            </div>
-
-            {/* Item 4: WFK 2026 */}
-            <div>
-              <h3 className="text-[12.5px] font-bold text-zinc-900">
-                {isVi
-                  ? "Chương trình Tình nguyện viên CNTT WFK 2026 (World Friends Korea) | 08/2026"
-                  : "2026 World Friends Korea (WFK) IT Volunteers Program | 08/2026"}
-              </h3>
-              <p className="mt-0.5 text-[11.5px] text-zinc-700">
-                {isVi
-                  ? "Trường Đại học Đông Á · Đại học Quốc gia Jeju (Hàn Quốc) · NIA · KOICA"
-                  : "Dong A University · Jeju National University (South Korea) · NIA · KOICA"}
-              </p>
-              <ul className="mt-1 list-[circle] space-y-0.5 pl-6 text-[12px] leading-[1.5] text-zinc-600">
-                <li>
-                  {isVi
-                    ? "Giao lưu học thuật và làm việc nhóm quốc tế cùng giảng viên, sinh viên ĐH Quốc gia Jeju về Generative AI, Prompt Engineering và sản phẩm công nghệ số."
-                    : "Collaborated on international team projects and workshops with professors and students from Jeju National University on Generative AI and digital products."}
-                </li>
-              </ul>
-            </div>
+            {/* Competitions synced 100% from portfolioData.competitions */}
+            {competitions.map((comp) => {
+              const summaryLine = t(comp.description).split("\n\n")[0];
+              return (
+                <div key={comp.id}>
+                  <h3 className="text-[12.5px] font-bold text-zinc-900">
+                    {t(comp.title)}
+                    {comp.date ? ` | ${comp.date}` : ""}
+                  </h3>
+                  <p className="mt-0.5 text-[11.5px] text-zinc-700">
+                    {comp.award ? `${t(comp.award)} · ` : ""}
+                    {comp.role ? `${t(comp.role)} · ` : ""}
+                    {t(comp.organizer)}
+                  </p>
+                  <ul className="mt-1 list-[circle] space-y-0.5 pl-6 text-[12px] leading-[1.5] text-zinc-600">
+                    <li>{summaryLine}</li>
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </section>
 
-        {/* HỌC VẤN & HOẠT ĐỘNG (2 columns matching template) */}
+        {/* HỌC VẤN & HOẠT ĐỘNG */}
         <section className="mt-5">
           <h2
             className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-zinc-950"
@@ -281,43 +245,48 @@ export default function MercureItInternCvPage() {
           </h2>
 
           <div className="mt-2.5 grid gap-8 sm:grid-cols-2">
-            <div>
-              <h3 className="text-[12.5px] font-bold text-zinc-900">
-                {isVi ? "Trường Đại học Đông Á | 2023–2027" : "Dong A University | 2023–2027"}
-              </h3>
-              <p className="mt-0.5 text-[11.5px] text-zinc-700">
-                {isVi ? "Khoa Công nghệ Thông tin" : "Faculty of Information Technology"}
-              </p>
-              <ul className="mt-1 list-[circle] space-y-0.5 pl-6 text-[12px] leading-[1.5] text-zinc-600">
-                <li>{isVi ? "Điểm trung bình (GPA): 2.68 / 4.0" : "GPA: 2.68 / 4.0"}</li>
-                <li>{isVi ? "Danh hiệu Sinh viên Giỏi năm 2026" : "Good Student Award (2026)"}</li>
-              </ul>
-            </div>
+            {education.map((edu, idx) => (
+              <div key={idx}>
+                <h3 className="text-[12.5px] font-bold text-zinc-900">
+                  {t(edu.organization)}
+                  {edu.period ? ` | ${edu.period}` : ""}
+                </h3>
+                <p className="mt-0.5 text-[11.5px] text-zinc-700">{t(edu.title)}</p>
+                <ul className="mt-1 list-[circle] space-y-0.5 pl-6 text-[12px] leading-[1.5] text-zinc-600">
+                  <li>{isVi ? "Học lực: Khá" : "Academic Standing: Good (Khá)"}</li>
+                  {edu.bullets &&
+                    edu.bullets[locale].map((b, i) => <li key={i}>{b}</li>)}
+                </ul>
+              </div>
+            ))}
 
-            <div>
-              <h3 className="text-[12.5px] font-bold text-zinc-900">
-                {isVi ? "CLB Technology | 2026–Nay" : "Technology Club | 2026–Present"}
-              </h3>
-              <p className="mt-0.5 text-[11.5px] text-zinc-700">
-                {isVi ? "Thành viên — Trường Đại học Đông Á" : "Member — Dong A University"}
-              </p>
-              <ul className="mt-1 list-[circle] space-y-0.5 pl-6 text-[12px] leading-[1.5] text-zinc-600">
-                <li>
-                  {isVi
-                    ? "Tham gia sinh hoạt chuyên môn CNTT cùng thành viên CLB"
-                    : "Active member in IT technical club activities"}
-                </li>
-                <li>
-                  {isVi
-                    ? "Sẵn sàng thực tập toàn thời gian từ 03 tháng trở lên"
-                    : "Available for a full-time 3+ month internship"}
-                </li>
-              </ul>
-            </div>
+            {activities.map((act, idx) => (
+              <div key={idx}>
+                <h3 className="text-[12.5px] font-bold text-zinc-900">
+                  {t(act.title)}
+                  {act.period ? ` | ${act.period}` : ""}
+                </h3>
+                <p className="mt-0.5 text-[11.5px] text-zinc-700">
+                  {t(act.organization)}
+                </p>
+                <ul className="mt-1 list-[circle] space-y-0.5 pl-6 text-[12px] leading-[1.5] text-zinc-600">
+                  <li>
+                    {isVi
+                      ? "Tham gia sinh hoạt chuyên môn CNTT cùng thành viên CLB"
+                      : "Active member in IT technical club activities"}
+                  </li>
+                  <li>
+                    {isVi
+                      ? "Sẵn sàng thực tập toàn thời gian từ 03 tháng trở lên"
+                      : "Available for a full-time 3+ month internship"}
+                  </li>
+                </ul>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* CHỨNG NHẬN & KỸ NĂNG (2x2 grid matching template) */}
+        {/* CHỨNG NHẬN & KỸ NĂNG */}
         <section className="mt-5">
           <h2
             className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-zinc-950"
