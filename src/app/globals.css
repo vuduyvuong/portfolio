@@ -24,18 +24,22 @@
 }
 
 @page {
-  size: A4;
-  margin: 10mm;
+  size: A4 portrait;
+  margin: 0;
 }
 
 @media print {
-  .no-print {
-    display: none !important;
-  }
+  html,
   body {
+    width: 210mm;
     background: #ffffff !important;
     color: #09090b !important;
+    margin: 0 !important;
+    padding: 0 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
   }
 }
