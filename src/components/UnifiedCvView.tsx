@@ -8,7 +8,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 
 function BulletLine({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex items-start gap-2 pl-2 text-[12px] leading-[1.55] text-zinc-600 print:text-[11.2px] print:leading-[1.52]">
+    <p className="flex items-start gap-2 pl-2 text-[12px] leading-[1.52] text-zinc-600 print:text-[10.4px] print:leading-[1.4]">
       <span className="shrink-0 select-none text-zinc-500" aria-hidden="true">
         ○
       </span>
@@ -70,16 +70,16 @@ export function UnifiedCvView() {
       </div>
 
       {/* Balanced Full 1-Page A4 Editorial Sheet */}
-      <main className="mx-auto max-w-[820px] bg-white px-10 py-10 text-zinc-900 shadow-sm sm:px-14 sm:py-12 print:mx-0 print:w-[210mm] print:max-w-none print:px-[15mm] print:py-[13mm] print:shadow-none">
+      <main className="mx-auto max-w-[820px] bg-white px-10 py-10 text-zinc-900 shadow-sm sm:px-14 sm:py-12 print:mx-0 print:flex print:h-[296mm] print:w-[210mm] print:max-w-none print:flex-col print:justify-between print:overflow-hidden print:px-[14mm] print:py-[11mm] print:shadow-none">
         {/* Header */}
         <header>
           <h1
-            className="text-3xl font-bold uppercase tracking-[0.04em] text-zinc-950 sm:text-[36px] sm:leading-tight print:text-[33px]"
+            className="text-3xl font-bold uppercase tracking-[0.04em] text-zinc-950 sm:text-[36px] sm:leading-tight print:text-[30px]"
             style={{ fontFamily: '"Times New Roman", Times, serif' }}
           >
             VU DUY VUONG
           </h1>
-          <p className="mt-1.5 text-sm font-medium uppercase tracking-[0.18em] text-zinc-800 print:text-[13.5px]">
+          <p className="mt-1.5 text-sm font-medium uppercase tracking-[0.18em] text-zinc-800 print:mt-1 print:text-[12.5px]">
             {isVi
               ? "THỰC TẬP SINH CÔNG NGHỆ THÔNG TIN"
               : "INFORMATION TECHNOLOGY INTERN"}
@@ -87,14 +87,14 @@ export function UnifiedCvView() {
         </header>
 
         {/* TÓM TẮT CHUYÊN MÔN */}
-        <section className="mt-6 print:mt-5">
+        <section className="mt-6 print:mt-0">
           <h2
-            className="text-[13px] font-bold uppercase tracking-[0.06em] text-zinc-950 print:text-[12.5px]"
+            className="text-[13px] font-bold uppercase tracking-[0.06em] text-zinc-950 print:text-[11.5px]"
             style={{ fontFamily: '"Times New Roman", Times, serif' }}
           >
             {isVi ? "TÓM TẮT CHUYÊN MÔN" : "PROFESSIONAL SUMMARY"}
           </h2>
-          <p className="mt-2 text-[12px] leading-[1.6] text-zinc-600 print:mt-1.5 print:text-[11.2px] print:leading-[1.55]">
+          <p className="mt-2 text-[12px] leading-[1.6] text-zinc-600 print:mt-1 print:text-[10.5px] print:leading-[1.45]">
             {isVi
               ? "Sinh viên Khoa Công nghệ Thông tin – Trường Đại học Đông Á (2023–2027), học lực Khá và đạt danh hiệu Sinh viên Giỏi năm 2026 với nền tảng thực hành về cả phần cứng, thiết bị nhúng lẫn phần mềm hệ thống. Định hướng phát triển chuyên sâu trong lĩnh vực IT Support (vận hành, hỗ trợ hệ thống) và an toàn thông tin; mong muốn có cơ hội được thực tập toàn thời gian (từ 03 tháng trở lên), làm việc và gắn bó phát triển lâu dài tại Mercure Danang French Village Bana Hills."
               : "Information Technology student at Dong A University (2023–2027), Good academic standing and 2026 Good Student Award recipient with hands-on experience across hardware, embedded devices, and software systems. Focused on building a long-term career in IT Support (system operations & user support) and information security, eager for the opportunity to join Mercure Danang French Village Bana Hills for a 3+ month full-time internship and grow with the team."}
@@ -102,14 +102,14 @@ export function UnifiedCvView() {
         </section>
 
         {/* LIÊN HỆ */}
-        <section className="mt-6 print:mt-5">
+        <section className="mt-6 print:mt-0">
           <h2
-            className="text-[13px] font-bold uppercase tracking-[0.06em] text-zinc-950 print:text-[12.5px]"
+            className="text-[13px] font-bold uppercase tracking-[0.06em] text-zinc-950 print:text-[11.5px]"
             style={{ fontFamily: '"Times New Roman", Times, serif' }}
           >
             {isVi ? "LIÊN HỆ" : "CONTACT"}
           </h2>
-          <table className="mt-2 w-full table-fixed border-collapse text-[12px] leading-[1.6] text-zinc-600 print:mt-1.5 print:text-[11.2px] print:leading-[1.55]">
+          <table className="mt-2 w-full table-fixed border-collapse text-[12px] leading-[1.6] text-zinc-600 print:mt-1 print:text-[10.5px] print:leading-[1.42]">
             <tbody>
               <tr>
                 <td className="w-[46%] pr-4 align-top">
@@ -124,13 +124,13 @@ export function UnifiedCvView() {
                 </td>
               </tr>
               <tr>
-                <td className="pr-4 pt-1 align-top">
+                <td className="pr-4 pt-0.5 align-top">
                   Email:{" "}
                   <a href={`mailto:${personal.email}`} className="whitespace-nowrap hover:text-zinc-950">
                     {personal.email}
                   </a>
                 </td>
-                <td className="pt-1 align-top">
+                <td className="pt-0.5 align-top">
                   Portfolio:{" "}
                   <a
                     href={portfolioHref}
@@ -143,7 +143,7 @@ export function UnifiedCvView() {
                 </td>
               </tr>
               <tr>
-                <td colSpan={2} className="pt-1 align-top">
+                <td colSpan={2} className="pt-0.5 align-top">
                   GitHub:{" "}
                   <a
                     href={personal.github}
@@ -160,23 +160,23 @@ export function UnifiedCvView() {
         </section>
 
         {/* DỰ ÁN & CUỘC THI TIÊU BIỂU */}
-        <section className="mt-6 print:mt-5">
+        <section className="mt-6 print:mt-0">
           <h2
-            className="text-[13px] font-bold uppercase tracking-[0.06em] text-zinc-950 print:text-[12.5px]"
+            className="text-[13px] font-bold uppercase tracking-[0.06em] text-zinc-950 print:text-[11.5px]"
             style={{ fontFamily: '"Times New Roman", Times, serif' }}
           >
             {isVi ? "DỰ ÁN & CUỘC THI TIÊU BIỂU" : "PROJECTS & COMPETITIONS"}
           </h2>
 
-          <div className="mt-3 space-y-3.5 print:mt-2.5 print:space-y-3">
+          <div className="mt-3 space-y-3.5 print:mt-1.5 print:space-y-2.5">
             {/* Projects synced from portfolioData */}
             {standaloneProjects.map((project) => (
               <div key={project.id} className="break-inside-avoid">
-                <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.8px]">
+                <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.2px]">
                   {t(project.title)}
                   {project.period ? ` | ${project.period}` : ""}
                 </h3>
-                <p className="mt-0.5 text-[11.5px] text-zinc-700 print:text-[10.8px]">
+                <p className="mt-0.5 text-[11.5px] text-zinc-700 print:text-[10.2px]">
                   {t(project.role)}
                   {project.demoUrl && (
                     <>
@@ -192,7 +192,7 @@ export function UnifiedCvView() {
                     </>
                   )}
                 </p>
-                <div className="mt-1 space-y-0.5">
+                <div className="mt-1 space-y-0.5 print:mt-0.5">
                   <BulletLine>{t(project.description)}</BulletLine>
                   <BulletLine>
                     <span className="font-medium text-zinc-700">Tech:</span>{" "}
@@ -214,16 +214,16 @@ export function UnifiedCvView() {
 
               return (
                 <div key={comp.id} className="break-inside-avoid">
-                  <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.8px]">
+                  <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.2px]">
                     {t(comp.title)}
                     {comp.date ? ` | ${comp.date}` : ""}
                   </h3>
-                  <p className="mt-0.5 text-[11.5px] text-zinc-700 print:text-[10.8px]">
+                  <p className="mt-0.5 text-[11.5px] text-zinc-700 print:text-[10.2px]">
                     {comp.award ? `${t(comp.award)} · ` : ""}
                     {comp.role ? `${t(comp.role)} · ` : ""}
                     {t(comp.organizer)}
                   </p>
-                  <div className="mt-1 space-y-0.5">
+                  <div className="mt-1 space-y-0.5 print:mt-0.5">
                     <BulletLine>{summaryLine}</BulletLine>
                     {secondBullet && <BulletLine>{secondBullet}</BulletLine>}
                   </div>
@@ -234,28 +234,28 @@ export function UnifiedCvView() {
         </section>
 
         {/* HỌC VẤN & HOẠT ĐỘNG */}
-        <section className="mt-6 break-inside-avoid print:mt-5">
+        <section className="mt-6 break-inside-avoid print:mt-0">
           <h2
-            className="text-[13px] font-bold uppercase tracking-[0.06em] text-zinc-950 print:text-[12.5px]"
+            className="text-[13px] font-bold uppercase tracking-[0.06em] text-zinc-950 print:text-[11.5px]"
             style={{ fontFamily: '"Times New Roman", Times, serif' }}
           >
             {isVi ? "HỌC VẤN & HOẠT ĐỘNG" : "EDUCATION & ACTIVITIES"}
           </h2>
 
-          <table className="mt-2.5 w-full table-fixed border-collapse print:mt-2">
+          <table className="mt-2.5 w-full table-fixed border-collapse print:mt-1.5">
             <tbody>
               <tr>
                 <td className="w-1/2 pr-6 align-top">
                   {education.map((edu, idx) => (
                     <div key={idx}>
-                      <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.8px]">
+                      <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.2px]">
                         {t(edu.organization)}
                         {edu.period ? ` | ${edu.period}` : ""}
                       </h3>
-                      <p className="mt-0.5 text-[11.5px] text-zinc-700 print:text-[10.8px]">
+                      <p className="mt-0.5 text-[11.5px] text-zinc-700 print:text-[10.2px]">
                         {t(edu.title)}
                       </p>
-                      <div className="mt-1 space-y-0.5">
+                      <div className="mt-1 space-y-0.5 print:mt-0.5">
                         <BulletLine>
                           {isVi ? "Học lực: Khá" : "Academic Standing: Good (Khá)"}
                         </BulletLine>
@@ -271,14 +271,14 @@ export function UnifiedCvView() {
                 <td className="w-1/2 pl-4 align-top">
                   {activities.map((act, idx) => (
                     <div key={idx}>
-                      <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.8px]">
+                      <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.2px]">
                         {t(act.title)}
                         {act.period ? ` | ${act.period}` : ""}
                       </h3>
-                      <p className="mt-0.5 text-[11.5px] text-zinc-700 print:text-[10.8px]">
+                      <p className="mt-0.5 text-[11.5px] text-zinc-700 print:text-[10.2px]">
                         {t(act.organization)}
                       </p>
-                      <div className="mt-1 space-y-0.5">
+                      <div className="mt-1 space-y-0.5 print:mt-0.5">
                         <BulletLine>
                           {isVi
                             ? "Tham gia sinh hoạt chuyên môn CNTT cùng thành viên CLB"
@@ -299,52 +299,52 @@ export function UnifiedCvView() {
         </section>
 
         {/* CHỨNG NHẬN & KỸ NĂNG */}
-        <section className="mt-6 break-inside-avoid print:mt-5">
+        <section className="mt-6 break-inside-avoid print:mt-0">
           <h2
-            className="text-[13px] font-bold uppercase tracking-[0.06em] text-zinc-950 print:text-[12.5px]"
+            className="text-[13px] font-bold uppercase tracking-[0.06em] text-zinc-950 print:text-[11.5px]"
             style={{ fontFamily: '"Times New Roman", Times, serif' }}
           >
             {isVi ? "CHỨNG NHẬN & KỸ NĂNG" : "CERTIFICATIONS & SKILLS"}
           </h2>
 
-          <table className="mt-2.5 w-full table-fixed border-collapse print:mt-2">
+          <table className="mt-2.5 w-full table-fixed border-collapse print:mt-1.5">
             <tbody>
               <tr>
-                <td className="w-1/2 pr-6 pb-3 align-top">
-                  <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.8px]">
+                <td className="w-1/2 pr-6 pb-2.5 align-top print:pb-2">
+                  <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.2px]">
                     {isVi
                       ? "Chứng nhận Top 36 Toàn quốc (VEDC) | 2026"
                       : "Top 36 Nationwide Certificate (VEDC) | 2026"}
                   </h3>
-                  <p className="mt-0.5 text-[11.5px] text-zinc-600 print:text-[10.8px]">
+                  <p className="mt-0.5 text-[11.5px] text-zinc-600 print:text-[10.2px]">
                     {isVi
                       ? "Hội Vô tuyến – Điện tử Việt Nam (REV) & VKU"
                       : "Radio & Electronics Association of Vietnam (REV) & VKU"}
                   </p>
                 </td>
-                <td className="w-1/2 pl-4 pb-3 align-top">
-                  <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.8px]">
+                <td className="w-1/2 pl-4 pb-2.5 align-top print:pb-2">
+                  <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.2px]">
                     {isVi ? "Danh hiệu Sinh viên Giỏi | 2026" : "Good Student Award | 2026"}
                   </h3>
-                  <p className="mt-0.5 text-[11.5px] text-zinc-600 print:text-[10.8px]">
+                  <p className="mt-0.5 text-[11.5px] text-zinc-600 print:text-[10.2px]">
                     {isVi ? "Trường Đại học Đông Á" : "Dong A University"}
                   </p>
                 </td>
               </tr>
               <tr>
                 <td className="w-1/2 pr-6 align-top">
-                  <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.8px]">
+                  <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.2px]">
                     {isVi ? "Phần mềm, Web & Cơ sở dữ liệu" : "Software, Web & Databases"}
                   </h3>
-                  <p className="mt-0.5 text-[11.5px] text-zinc-600 print:text-[10.8px]">
+                  <p className="mt-0.5 text-[11.5px] text-zinc-600 print:text-[10.2px]">
                     Java · Spring Boot · NestJS · Next.js · TypeScript · PostgreSQL · MySQL · Redis · Prisma
                   </p>
                 </td>
                 <td className="w-1/2 pl-4 align-top">
-                  <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.8px]">
+                  <h3 className="text-[12.5px] font-bold text-zinc-900 print:text-[11.2px]">
                     {isVi ? "Công cụ, AI & Phần cứng nhúng" : "Tools, AI & Embedded Hardware"}
                   </h3>
-                  <p className="mt-0.5 text-[11.5px] text-zinc-600 print:text-[10.8px]">
+                  <p className="mt-0.5 text-[11.5px] text-zinc-600 print:text-[10.2px]">
                     Git · GitHub · GitLab · Postman · Vercel · Render · Gemini AI · MediaPipe · Arduino IDE
                   </p>
                 </td>
